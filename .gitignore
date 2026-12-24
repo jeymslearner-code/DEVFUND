@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+devfund.sqlite3
+devfund.sqlite3-shm
+devfund.sqlite3-wal
