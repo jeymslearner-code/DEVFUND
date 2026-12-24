@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1513">
+  <title>FIS - DEV FUNDS</title>
+  <link rel="icon" type="image/png" href="/assets/filipino-innovators-studio.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">
+          <img src="/assets/filipino-innovators-studio.png" alt="Filipino Innovators Studio emblem">
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">DevFunds<sup>™</sup></span>
+          <span class="brand-subtitle">Filipino Innovators Studio</span>
+        </span>
+      </a>
+      <div id="admin-profile" class="topbar-right hidden">
+        <div class="admin-menu">
+          <button id="admin-menu-toggle" class="admin-profile-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="admin-dropdown">
+            <span class="admin-avatar" aria-hidden="true">A</span>
+            <span class="admin-profile-copy"><strong>Administrator</strong><small>Workspace admin</small></span>
+            <span class="admin-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="admin-dropdown" class="admin-dropdown hidden" role="menu" aria-labelledby="admin-menu-toggle">
+            <div class="admin-dropdown-heading">
+              <span class="admin-avatar" aria-hidden="true">A</span>
+              <span><strong>Administrator</strong><small>DevFunds workspace</small></span>
+            </div>
+            <div class="admin-dropdown-divider"></div>
+            <button id="logout" class="admin-logout" type="button" role="menuitem">Log out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="header-subnav" class="header-subnav hidden">
+      <nav id="wallet-options" class="header-wallet-nav" aria-label="Funds dashboards" aria-live="polite"></nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="login" class="login-panel">
+      <div class="eyebrow">PRIVATE WORKSPACE</div>
+      <h1>Enter your panel key</h1>
+      <form id="login-form" class="login-form">
+        <label class="sr-only" for="admin-password">Panel key</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required>
+        <button class="button button-primary" type="submit">Continue</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="wallet-picker" class="home-layout hidden">
+      <section class="panel developers-panel">
+        <div class="home-section-heading">
+          <div class="team-heading-copy">
+            <div class="team-brandline">
+              <div class="eyebrow">FILIPINO INNOVATORS STUDIO</div>
+              <span class="team-badge">DEVELOPERS</span>
+            </div>
+            <div class="eyebrow">TEAM MANAGEMENT</div>
+            <h1>Developers</h1>
+            <p class="muted">Manage your development team and financial access.</p>
+          </div>
+        </div>
+        <form id="developer-form" class="inline-form">
+          <label class="sr-only" for="developer-name">Developer name</label>
+          <input id="developer-name" maxlength="80" placeholder="Add a developer" required>
+          <button class="button button-dark" type="submit">Add developer</button>
+        </form>
+        <div id="developer-list" class="developer-list"></div>
+      </section>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="dashboard-toolbar">
+        <button id="back-to-wallets" class="button button-quiet back-button" type="button">← Home</button>
+        <div id="dashboard-total-balance" class="dashboard-total hidden" aria-live="polite">
+          <span>Total Robux balance</span>
+          <strong id="dashboard-total-value">R$0</strong>
+        </div>
+        <button id="toggle-history" class="button button-outline" type="button" aria-expanded="false" aria-controls="history-content">View history</button>
+      </div>
+      <div class="page-heading">
+        <div>
+          <div id="wallet-eyebrow" class="eyebrow">WALLET DASHBOARD</div>
+          <h1 id="wallet-title">Funds</h1>
+        </div>
+        <p id="wallet-note" class="muted heading-note"></p>
+      </div>
+
+      <section id="currencies" class="currency-grid" aria-live="polite"></section>
+
+      <section id="history-panel" class="panel history-panel hidden">
+        <div class="panel-heading">
+          <div>
+            <div class="eyebrow">AUDIT TRAIL</div>
+            <h2 id="history-title">Transaction history</h2>
+          </div>
+        </div>
+        <div id="history-content" class="hidden">
+          <p class="muted history-retention">History is append-only and cannot be deleted. Record a correction as a new transaction.</p>
+          <div id="wallet-history-tables" class="hidden">
+            <section class="history-group">
+              <h3>Cash In History</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Transaction type</th><th class="numeric">Amount</th><th>Developer</th><th>Cash-in source</th><th>Source details</th></tr></thead>
+                  <tbody id="cash-in-history-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="history-group">
+              <h3>Cash Out History</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Date</th><th>Transaction type</th><th class="numeric">Amount</th><th>Developer</th><th>Purpose</th><th>Purpose details</th></tr></thead>
+                  <tbody id="cash-out-history-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+  </main>
+</body>
+</html>
