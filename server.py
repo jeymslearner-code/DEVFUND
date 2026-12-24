@@ -290,10 +290,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    if len(ADMIN_PASSWORD) < 12:
+    if len(ADMIN_PASSWORD) < 9:
         raise SystemExit(
             "Set DEVFUND_ADMIN_PASSWORD to a private password "
-            "of at least 12 characters before starting."
+            "of at least 9 characters before starting."
         )
 
     Handler.store = DistributionStore(
